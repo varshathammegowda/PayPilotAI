@@ -24,7 +24,7 @@ function App() {
       setResponse('')
       setProducts([])
 
-      const res = await fetch('/api/ask', {
+      const res = await fetch('https://paypilotai.onrender.com/api/ask',  {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
