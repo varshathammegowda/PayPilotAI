@@ -24,15 +24,18 @@ function App() {
       setResponse('')
       setProducts([])
 
-      const res = await fetch('https://paypilotai.onrender.com/api/ask',  {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          query,
-        }),
-      })
+      const res = await fetch(
+        'https://paypilotai.onrender.com/api/ask',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            query,
+          }),
+        }
+      )
 
       const data = await res.json()
 
@@ -150,17 +153,15 @@ function App() {
     <div className="app">
 
       {/* ===============================
-          NAVBAR
+          NAVIGATION
       =============================== */}
 
       <nav className="navbar">
-
-        <h2 className="logo">
+        <div className="logo">
           PayPilot AI
-        </h2>
+        </div>
 
         <div className="nav-links">
-
           <a href="#">
             Home
           </a>
@@ -172,9 +173,7 @@ function App() {
           <a href="#cart">
             🛒 My Cart ({cartItemCount})
           </a>
-
         </div>
-
       </nav>
 
       {/* ===============================
@@ -182,7 +181,6 @@ function App() {
       =============================== */}
 
       <main className="hero-section">
-
         <div className="hero-content">
 
           <p className="tagline">
@@ -230,19 +228,14 @@ function App() {
           {/* AI RESPONSE */}
 
           {response && (
-
             <div className="response-box">
-
               <ReactMarkdown>
                 {response}
               </ReactMarkdown>
-
             </div>
-
           )}
 
         </div>
-
       </main>
 
       {/* ===============================
@@ -269,6 +262,8 @@ function App() {
                 key={product._id}
               >
 
+                {/* PRODUCT ICON */}
+
                 <div className="product-icon">
 
                   {product.category === 'Laptop'
@@ -283,13 +278,19 @@ function App() {
 
                 </div>
 
+                {/* PRODUCT NAME */}
+
                 <h3>
                   {product.name}
                 </h3>
 
+                {/* DESCRIPTION */}
+
                 <p>
                   {product.description}
                 </p>
+
+                {/* BRAND */}
 
                 <p>
                   <strong>
@@ -298,12 +299,16 @@ function App() {
                   {product.brand}
                 </p>
 
+                {/* SPECIFICATIONS */}
+
                 <p>
                   <strong>
                     Specs:
                   </strong>{' '}
                   {product.specifications}
                 </p>
+
+                {/* PRICE */}
 
                 <strong className="price">
                   ₹
@@ -312,12 +317,16 @@ function App() {
                   )}
                 </strong>
 
+                {/* STOCK */}
+
                 <p>
                   <strong>
                     Stock:
                   </strong>{' '}
                   {product.stock}
                 </p>
+
+                {/* ADD TO CART */}
 
                 <button
                   className="add-cart-button"
@@ -327,6 +336,19 @@ function App() {
                 >
                   🛒 Add to Cart
                 </button>
+
+                {/* AMAZON BUTTON */}
+
+                {product.amazonUrl && (
+                  <a
+                    href={product.amazonUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="amazon-button"
+                  >
+                    🛒 Buy on Amazon
+                  </a>
+                )}
 
               </div>
 
@@ -375,6 +397,8 @@ function App() {
                     )}
                   </p>
 
+                  {/* QUANTITY CONTROLS */}
+
                   <div className="quantity-controls">
 
                     <button
@@ -403,6 +427,8 @@ function App() {
 
                   </div>
 
+                  {/* REMOVE */}
+
                   <button
                     className="remove-button"
                     onClick={() =>
@@ -414,14 +440,14 @@ function App() {
 
                 </div>
 
-                <strong className="cart-item-total">
+                {/* ITEM TOTAL */}
 
+                <strong className="cart-item-total">
                   ₹
                   {(
                     item.price *
                     item.quantity
                   ).toLocaleString('en-IN')}
-
                 </strong>
 
               </div>
